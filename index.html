@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 - Eleana 💕</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink-bg: #FFF0F5;
+      --pink-soft: #FFD6E8;
+      --pink-mid: #FFACC7;
+      --pink-main: #FF6B9E;
+      --pink-deep: #D93D75;
+      --text-plum: #5C3A4E;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--pink-bg);
+      color: var(--text-plum);
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Motif latar belakang pink pastel: pita, hati, bunga kecil */
+    .melody-bg {
+      background-color: #FFF0F5;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23FFACC7' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' opacity='0.55'%3E%3Cpath d='M34 32 C26 24, 18 28, 22 36 C18 44, 26 48, 34 40 Z'/%3E%3Cpath d='M34 32 C42 24, 50 28, 46 36 C50 44, 42 48, 34 40 Z'/%3E%3Ccircle cx='34' cy='36' r='3' fill='%23FFD6E8'/%3E%3Cpath d='M120 34 C120 28, 111 28, 111 35 C111 41, 120 46, 120 49 C120 46, 129 41, 129 35 C129 28, 120 28, 120 34 Z' fill='%23FFD6E8' stroke='%23FF92B7'/%3E%3Ccircle cx='42' cy='116' r='3' fill='%23FFF7FA'/%3E%3Ccircle cx='42' cy='108' r='3.5'/%3E%3Ccircle cx='49' cy='113' r='3.5'/%3E%3Ccircle cx='47' cy='122' r='3.5'/%3E%3Ccircle cx='37' cy='122' r='3.5'/%3E%3Ccircle cx='35' cy='113' r='3.5'/%3E%3Cpath d='M118 106 L120 113 L127 115 L120 117 L118 124 L116 117 L109 115 L116 113 Z' fill='%23FFACC7' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 160px 160px;
+    }
+
+    /* Animasi elemen melayang */
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105vh) translateX(0px) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      12% { opacity: 0.85; }
+      50% {
+        transform: translateY(48vh) translateX(14px) rotate(12deg) scale(1);
+        opacity: 0.75;
+      }
+      88% { opacity: 0.6; }
+      100% {
+        transform: translateY(-10vh) translateX(-12px) rotate(-10deg) scale(0.9);
+        opacity: 0;
+      }
+    }
+
+    .floating-item {
+      position: fixed;
+      bottom: -40px;
+      pointer-events: none;
+      z-index: 2;
+      animation-name: floatUp;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    /* Animasi confetti hati */
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-10vh) translateX(0) rotate(0deg) scale(0.9);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(105vh) translateX(var(--drift, 40px)) rotate(360deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    .confetti-heart {
+      position: fixed;
+      top: -30px;
+      pointer-events: none;
+      z-index: 40;
+      animation: confettiFall var(--dur, 2.8s) ease-in forwards;
+    }
+
+    /* Animasi masuk tiap langkah */
+    @keyframes stepEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .step-enter {
+      animation: stepEnter 0.42s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+
+    /* Animasi getar lembut saat password salah */
+    @keyframes shakeSoft {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .shake-animation {
+      animation: shakeSoft 0.38s ease-in-out;
+    }
+
+    /* Animasi karakter lembut */
+    @keyframes bobGentle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+
+    @keyframes jumpHappy {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      40% { transform: translateY(-14px) scale(1.03); }
+      60% { transform: translateY(-6px) scale(0.98); }
+    }
+
+    .char-float {
+      animation: bobGentle 2.5s ease-in-out infinite;
+    }
+
+    .char-jump {
+      animation: jumpHappy 1.3s ease-in-out infinite;
+    }
+
+    /* Tombol utama pink manis */
+    .btn-pink {
+      background: linear-gradient(180deg, #FF8CB5 0%, #FF6B9E 100%);
+      color: #FFFFFF;
+      border: 2px solid #F2578D;
+      box-shadow: 0 5px 0 #D93D75, 0 10px 20px rgba(217, 61, 117, 0.25);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+    }
+
+    .btn-pink:hover {
+      filter: brightness(1.03);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 0 #D93D75, 0 12px 22px rgba(217, 61, 117, 0.32);
+    }
+
+    .btn-pink:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #D93D75, 0 4px 10px rgba(217, 61, 117, 0.22);
+    }
+
+    .btn-pink-soft {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFE6F0 100%);
+      color: #D93D75;
+      border: 2px solid #FFACC7;
+      box-shadow: 0 4px 0 #F28FB0, 0 8px 16px rgba(217, 61, 117, 0.12);
+      transition: transform 0.18s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+
+    .btn-pink-soft:hover {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFD6E8 100%);
+    }
+
+    .btn-pink-soft:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #F28FB0;
+    }
+
+    /* Tombol keypad */
+    .key-btn {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFE8F2 100%);
+      border: 2px solid #FFB3CC;
+      box-shadow: 0 4px 0 #F08EB0;
+      color: #5C3A4E;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.12s ease;
+    }
+
+    .key-btn:hover {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFD6E8 100%);
+    }
+
+    .key-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #F08EB0;
+      background: #FFCCE0;
+    }
+
+    /* Scrollbar surat */
+    .letter-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .letter-scroll::-webkit-scrollbar-track {
+      background: #FFE8F2;
+      border-radius: 999px;
+    }
+    .letter-scroll::-webkit-scrollbar-thumb {
+      background: #FF8EB5;
+      border-radius: 999px;
+    }
+
+    /* Efek amplop terbuka */
+    @keyframes envelopeOpen {
+      0% { transform: scaleY(0.85) translateY(8px); opacity: 0; }
+      100% { transform: scaleY(1) translateY(0); opacity: 1; }
+    }
+    .envelope-open {
+      animation: envelopeOpen 0.55s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+  </style>
+</head>
+<body class="melody-bg flex items-center justify-center min-h-dvh p-3 sm:p-6 relative">
+
+  <!-- Lapisan dekorasi melayang -->
+  <div id="floatingLayer" aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+  <!-- Lapisan confetti hati -->
+  <div id="confettiLayer" aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden z-40"></div>
+
+  <!-- Tombol suara Mute / Unmute -->
+  <button
+    id="soundToggleBtn"
+    type="button"
+    aria-label="Atur suara"
+    title="Suara aktif"
+    class="fixed top-3.5 right-3.5 z-50 flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/95 border-2 border-[#FFACC7] text-[#D93D75] text-xs font-bold shadow-md backdrop-blur-sm hover:bg-[#FFE6F0] transition cursor-pointer"
+  >
+    <span id="soundIcon" class="text-sm">🔔</span>
+    <span id="soundLabel" class="hidden sm:inline">Suara On</span>
+  </button>
+
+  <!-- Kartu utama mobile-friendly -->
+  <main class="relative z-10 w-full max-w-[430px] min-h-[650px] sm:min-h-[690px] rounded-[34px] bg-white/92 border-[3px] border-[#FFACC7] shadow-[0_20px_50px_rgba(217,61,117,0.18)] backdrop-blur-sm flex flex-col justify-between p-5 sm:p-6 overflow-hidden">
+
+    <!-- Indikator progres langkah -->
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <div class="flex items-center gap-1.5" id="stepDotsContainer" aria-label="Progres kejutan"></div>
+      <span id="stepCounterText" class="text-[11px] font-bold tracking-wide text-[#D93D75] bg-[#FFE6F0] px-2.5 py-1 rounded-full border border-[#FFACC7]">
+        1 / 5
+      </span>
+    </div>
+
+    <!-- Area konten dinamis -->
+    <div id="appContent" class="flex-1 flex flex-col justify-center"></div>
+
+    <!-- Footer tetap sesuai permintaan -->
+    <footer class="pt-3 text-center">
+      <p class="text-[11px] text-[#B86B89] font-semibold">
+        from noel aka bergas for eleana gracia sabiru esterly
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // STATE APLIKASI
+    // =========================================================================
+    const TOTAL_STEPS = 5;
+    const CORRECT_PASSWORD = '20082026';
+
+    let currentStep = 1;
+    let enteredPin = '';
+    let isSoundOn = true;
+    let isEnvelopeOpened = false;
+    let audioCtx = null;
+
+    // Isi surat panjang persis sesuai permintaan
+    const LETTER_TEXT = `haii lovee happy new year yaa!!
+aku cuman mau bilang makasii yaa udah hadir didalam hidupku,makasii udahh mau milih akuu diantara banyaknya pilihan,makasii udahh mauu bertahan selamaa inii,akuu harap kita bisa berhubungan lebih lama lagi.
+
+maaf yaa kalauu selama tahun kemaren akuu banyak bikin salah,kecewa,sedih,dll.maaf juga kalau aku belumm jadi seseorang yang baikk dimata kamuu,tapii akuu usahakan di tahun ini dan selanjutnya(kalau kita masih bersama) aku bakalan mencoba menjadi yang lebih baik daripada sebelumnya,sekali lagii maaf yaa.
+
+akuu senengg bangett bisaa ketemu dan berhubungan dengan kamu,akuu selalu berharap kamu akan selalu berada di hidupku selamanya walaupun ada kemungkinan untuk kamu pergi dari hidupku,tapi aku harap itu tidak akan pernah terjadi.dan jika suatu saat hal buruk itu terjadi,aku mau kamu selalu inget kalau aku pernah ada dibagian hidupmu,dan kalau bisa aku juga mau kita tetap berhubungan baik meskipun hubungan kita tidak lagi sama seperti dulu yaa.
+
+aku berharap ditahun ini dan tahun tahun berikutnya kita menjadi orang yang lebih baikk lagii yaa daripada tahun ini,dan juga semoga suatu saat nanti kita bisa bertemu yaa.
+
+sekalii lagii sorry dan makasii yaa untuk semuanya,akuu sayangg kamuu❤️❤️`;
+
+    // =========================================================================
+    // WEB AUDIO API (EFEK SUARA LEMBUT)
+    // =========================================================================
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.12, type = 'sine', volume = 0.08, delay = 0) {
+      if (!isSoundOn) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      const startTime = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, startTime);
+
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.02);
+    }
+
+    function playPop() {
+      playTone(580, 0.08, 'sine', 0.07);
+      playTone(760, 0.09, 'sine', 0.05, 0.04);
+    }
+
+    function playKeySound() {
+      playTone(640 + Math.random() * 120, 0.06, 'triangle', 0.05);
+    }
+
+    function playErrorSound() {
+      playTone(260, 0.14, 'sawtooth', 0.04, 0);
+      playTone(210, 0.18, 'sawtooth', 0.04, 0.12);
+    }
+
+    function playSuccessChime() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((n, i) => playTone(n, 0.25, 'sine', 0.07, i * 0.08));
+    }
+
+    function playCelebrateSound() {
+      const notes = [523.25, 659.25, 783.99, 987.77, 1046.5, 1318.5];
+      notes.forEach((n, i) => playTone(n, 0.3, 'triangle', 0.06, i * 0.075));
+    }
+
+    // =========================================================================
+    // ILUSTRASI SVG INLINE KARAKTER KELINCI BERTUDUNG PINK (ALA MY MELODY)
+    // =========================================================================
+    function getMelodySVG(mood = 'happy') {
+      // Ekspresi mata & mulut berdasarkan mood
+      let faceExtras = '';
+      if (mood === 'shy') {
+        faceExtras = `
+          <circle cx="80" cy="112" r="5" fill="#5C3A4E"/>
+          <circle cx="82" cy="110" r="1.8" fill="#FFFFFF"/>
+          <circle cx="120" cy="112" r="5" fill="#5C3A4E"/>
+          <circle cx="122" cy="110" r="1.8" fill="#FFFFFF"/>
+          <ellipse cx="69" cy="120" rx="8" ry="5" fill="#FF9EC2" opacity="0.75"/>
+          <ellipse cx="131" cy="120" rx="8" ry="5" fill="#FF9EC2" opacity="0.75"/>
+          <path d="M95 123 Q100 127 105 123" stroke="#5C3A4E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        `;
+      } else if (mood === 'excited') {
+        faceExtras = `
+          <path d="M74 112 Q80 104 86 112" stroke="#5C3A4E" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+          <path d="M114 112 Q120 104 126 112" stroke="#5C3A4E" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+          <ellipse cx="68" cy="120" rx="8.5" ry="5.5" fill="#FF8AB5" opacity="0.8"/>
+          <ellipse cx="132" cy="120" rx="8.5" ry="5.5" fill="#FF8AB5" opacity="0.8"/>
+          <path d="M94 121 Q100 130 106 121 Z" fill="#FF6B9E" stroke="#5C3A4E" stroke-width="2" stroke-linejoin="round"/>
+        `;
+      } else if (mood === 'love') {
+        faceExtras = `
+          <path d="M80 116 C80 116 72 110 72 106 C72 102 77 102 80 106 C83 102 88 102 88 106 C88 110 80 116 80 116 Z" fill="#FF5C93"/>
+          <path d="M120 116 C120 116 112 110 112 106 C112 102 117 102 120 106 C123 102 128 102 128 106 C128 110 120 116 120 116 Z" fill="#FF5C93"/>
+          <ellipse cx="68" cy="122" rx="8.5" ry="5" fill="#FF8AB5" opacity="0.85"/>
+          <ellipse cx="132" cy="122" rx="8.5" ry="5" fill="#FF8AB5" opacity="0.85"/>
+          <path d="M94 122 Q100 128 106 122" stroke="#5C3A4E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        `;
+      } else {
+        // happy default
+        faceExtras = `
+          <ellipse cx="80" cy="112" rx="4.5" ry="5.8" fill="#5C3A4E"/>
+          <circle cx="81.5" cy="109.5" r="1.8" fill="#FFFFFF"/>
+          <ellipse cx="120" cy="112" rx="4.5" ry="5.8" fill="#5C3A4E"/>
+          <circle cx="121.5" cy="109.5" r="1.8" fill="#FFFFFF"/>
+          <ellipse cx="69" cy="120" rx="7.5" ry="4.5" fill="#FFACC7" opacity="0.75"/>
+          <ellipse cx="131" cy="120" rx="7.5" ry="4.5" fill="#FFACC7" opacity="0.75"/>
+          <path d="M95 122 Q100 127 105 122" stroke="#5C3A4E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        `;
+      }
+
+      const animClass = mood === 'excited' || mood === 'love' ? 'char-jump' : 'char-float';
+
+      return `
+        <svg viewBox="0 0 200 190" class="w-40 h-40 sm:w-44 sm:h-44 mx-auto drop-shadow-[0_10px_18px_rgba(255,107,158,0.28)] ${animClass}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Karakter kelinci bertudung pink lucu">
+          <!-- Sparkle sekitar -->
+          <path d="M26 42 L29 50 L37 53 L29 56 L26 64 L23 56 L15 53 L23 50 Z" fill="#FFACC7"/>
+          <path d="M174 36 L176 42 L182 44 L176 46 L174 52 L172 46 L166 44 L172 42 Z" fill="#FF8CB5"/>
+          <circle cx="170" cy="126" r="4" fill="#FFD6E8"/>
+          <circle cx="30" cy="118" r="3.5" fill="#FFD6E8"/>
+
+          <!-- Telinga Kiri (berdiri) -->
+          <path d="M62 84 C50 48, 54 14, 74 16 C92 18, 92 54, 86 78 Z" fill="#FF8CB5" stroke="#D93D75" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M68 72 C62 48, 65 26, 74 27 C82 28, 82 52, 79 69 Z" fill="#FFD6E8"/>
+
+          <!-- Telinga Kanan (melengkung lucu) -->
+          <path d="M114 78 C118 48, 134 20, 150 26 C166 32, 158 64, 138 84 Z" fill="#FF8CB5" stroke="#D93D75" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M122 70 C127 49, 138 33, 146 37 C154 41, 148 59, 134 74 Z" fill="#FFD6E8"/>
+
+          <!-- Tudung Kepala Pink -->
+          <ellipse cx="100" cy="110" rx="64" ry="52" fill="#FF8CB5" stroke="#D93D75" stroke-width="3"/>
+
+          <!-- Pita Kecil Manis di Tudung Kanan -->
+          <g transform="translate(132, 62) rotate(14)">
+            <path d="M0 0 C-14 -12, -26 -2, -16 8 C-26 18, -14 26, 0 14 Z" fill="#FFE6F0" stroke="#D93D75" stroke-width="2.5"/>
+            <path d="M0 0 C14 -12, 26 -2, 16 8 C26 18, 14 26, 0 14 Z" fill="#FFE6F0" stroke="#D93D75" stroke-width="2.5"/>
+            <circle cx="0" cy="7" r="6" fill="#FF5C93" stroke="#D93D75" stroke-width="2"/>
+          </g>
+
+          <!-- Wajah Putih Bulat Lembut -->
+          <ellipse cx="100" cy="116" rx="49" ry="38" fill="#FFFFFF" stroke="#FFD6E8" stroke-width="2"/>
+
+          <!-- Badan Kecil -->
+          <path d="M72 152 C68 176, 80 184, 100 184 C120 184, 132 176, 128 152 Z" fill="#FFFFFF" stroke="#D93D75" stroke-width="2.8"/>
+          <!-- Kerah pink lucu -->
+          <path d="M74 154 Q88 168 100 158 Q112 168 126 154" fill="#FFACC7" stroke="#D93D75" stroke-width="2.2" stroke-linejoin="round"/>
+          <!-- Hati kecil di dada -->
+          <path d="M100 176 C100 176 92 171 92 167 C92 164 96 164 100 168 C104 164 108 164 108 167 C108 171 100 176 100 176 Z" fill="#FF6B9E"/>
+
+          <!-- Hidung Kuning Mungil -->
+          <ellipse cx="100" cy="115" rx="4.2" ry="3" fill="#FFD166" stroke="#5C3A4E" stroke-width="1.5"/>
+
+          <!-- Ekspresi wajah dinamis -->
+          ${faceExtras}
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // DEKORASI MELAYANG & CONFETTI HATI
+    // =========================================================================
+    function initFloatingDecor() {
+      const layer = document.getElementById('floatingLayer');
+      const items = ['💗', '🌸', '✨', '💕', '🎀', '🤍'];
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement('span');
+        el.className = 'floating-item';
+        el.textContent = items[i % items.length];
+        el.style.left = `${Math.random() * 94 + 2}%`;
+        el.style.fontSize = `${14 + Math.random() * 14}px`;
+        el.style.animationDuration = `${8 + Math.random() * 9}s`;
+        el.style.animationDelay = `${Math.random() * 10}s`;
+        layer.appendChild(el);
+      }
+    }
+
+    function launchConfetti(count = 28) {
+      const layer = document.getElementById('confettiLayer');
+      const symbols = ['💖', '💗', '💕', '🩷', '✨', '🎀'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'confetti-heart';
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.left = `${Math.random() * 96 + 2}%`;
+        el.style.fontSize = `${16 + Math.random() * 18}px`;
+        el.style.setProperty('--drift', `${(Math.random() - 0.5) * 140}px`);
+        el.style.setProperty('--dur', `${2.2 + Math.random() * 1.6}s`);
+        el.style.animationDelay = `${Math.random() * 0.45}s`;
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 4200);
+      }
+    }
+
+    // =========================================================================
+    // PROGRES & RENDER LANGKAH
+    // =========================================================================
+    function updateProgressUI() {
+      const dotsContainer = document.getElementById('stepDotsContainer');
+      const counterText = document.getElementById('stepCounterText');
+      dotsContainer.innerHTML = '';
+
+      for (let i = 1; i <= TOTAL_STEPS; i++) {
+        const dot = document.createElement('span');
+        const isActive = i === currentStep;
+        const isDone = i < currentStep;
+        dot.className = isActive
+          ? 'h-2.5 w-6 rounded-full bg-[#FF6B9E] transition-all duration-300'
+          : isDone
+            ? 'h-2.5 w-2.5 rounded-full bg-[#FFACC7] transition-all duration-300'
+            : 'h-2.5 w-2.5 rounded-full bg-[#FFE6F0] border border-[#FFACC7] transition-all duration-300';
+        dotsContainer.appendChild(dot);
+      }
+
+      counterText.textContent = `${currentStep} / ${TOTAL_STEPS}`;
+    }
+
+    function goToStep(step) {
+      currentStep = Math.min(Math.max(step, 1), TOTAL_STEPS);
+      if (currentStep === 4) {
+        isEnvelopeOpened = false;
+      }
+      renderCurrentStep();
+    }
+
+    function renderPinDots() {
+      const container = document.getElementById('pinDots');
+      if (!container) return;
+      container.innerHTML = '';
+
+      for (let i = 0; i < CORRECT_PASSWORD.length; i++) {
+        const filled = i < enteredPin.length;
+        const box = document.createElement('span');
+        box.className = filled
+          ? 'w-7 h-9 rounded-xl bg-[#FF6B9E] border-2 border-[#D93D75] text-white font-display font-bold text-sm flex items-center justify-center shadow-sm transition-all'
+          : 'w-7 h-9 rounded-xl bg-[#FFF7FA] border-2 border-[#FFACC7] text-[#D93D75] font-display font-bold text-sm flex items-center justify-center transition-all';
+        box.textContent = filled ? '●' : '';
+        container.appendChild(box);
+      }
+    }
+
+    function checkPin() {
+      const errorEl = document.getElementById('pinError');
+      const boxEl = document.getElementById('pinBox');
+
+      if (enteredPin === CORRECT_PASSWORD) {
+        playSuccessChime();
+        launchConfetti(24);
+        goToStep(3);
+      } else {
+        playErrorSound();
+        if (errorEl) {
+          errorEl.textContent = 'kode belum cocok, coba lagi yaa!';
+        }
+        if (boxEl) {
+          boxEl.classList.remove('shake-animation');
+          void boxEl.offsetWidth;
+          boxEl.classList.add('shake-animation');
+        }
+        enteredPin = '';
+        renderPinDots();
+      }
+    }
+
+    function handleKeypadInput(val) {
+      const errorEl = document.getElementById('pinError');
+      if (errorEl) errorEl.textContent = '';
+
+      if (val === 'clear') {
+        playKeySound();
+        enteredPin = '';
+        renderPinDots();
+        return;
+      }
+
+      if (val === 'del') {
+        playKeySound();
+        enteredPin = enteredPin.slice(0, -1);
+        renderPinDots();
+        return;
+      }
+
+      if (enteredPin.length < CORRECT_PASSWORD.length) {
+        playKeySound();
+        enteredPin += val;
+        renderPinDots();
+        if (enteredPin.length === CORRECT_PASSWORD.length) {
+          setTimeout(checkPin, 140);
+        }
+      }
+    }
+
+    function renderCurrentStep() {
+      updateProgressUI();
+      const appContent = document.getElementById('appContent');
+      appContent.innerHTML = '';
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'step-enter w-full flex flex-col items-center text-center';
+
+      if (currentStep === 1) {
+        wrapper.innerHTML = `
+          ${getMelodySVG('happy')}
+          <span class="mt-3 inline-block text-[11px] font-bold uppercase tracking-wider text-[#D93D75] bg-[#FFE6F0] px-3 py-1 rounded-full border border-[#FFACC7]">
+            Kejutan Tahun Baru
+          </span>
+          <h1 class="mt-3 font-display text-2xl sm:text-3xl font-bold text-[#5C3A4E] leading-snug">
+            Happy New Year 2027
+          </h1>
+          <p class="mt-1.5 text-sm font-semibold text-[#D93D75]">
+            untuk Eleana Gracia Sabiru Esterly 💕
+          </p>
+          <p class="mt-3 text-xs sm:text-sm text-[#7A5268] leading-relaxed max-w-[320px]">
+            ada sesuatu kecil yang disiapin buat nemenin awal tahun baru kamu. siap buka?
+          </p>
+          <button
+            id="startBtn"
+            type="button"
+            class="mt-6 w-full max-w-[260px] py-3.5 px-6 rounded-2xl btn-pink font-display font-bold text-base cursor-pointer"
+          >
+            Mulai Kejutan ✨
+          </button>
+        `;
+        appContent.appendChild(wrapper);
+        document.getElementById('startBtn').addEventListener('click', () => {
+          playPop();
+          goToStep(2);
+        });
+      } else if (currentStep === 2) {
+        enteredPin = '';
+        wrapper.innerHTML = `
+          ${getMelodySVG('shy')}
+          <h2 class="mt-2 font-display text-xl sm:text-2xl font-bold text-[#5C3A4E]">
+            Masukkan Kode Rahasia
+          </h2>
+          <p class="mt-1 text-xs text-[#875D74]">
+            petunjuk: 8 digit angka spesial (ddmmyyyy)
+          </p>
+
+          <div id="pinBox" class="mt-4 flex items-center justify-center gap-1.5" id="pinDotsContainer">
+            <div id="pinDots" class="flex items-center justify-center gap-1.5"></div>
+          </div>
+
+          <p id="pinError" class="mt-2 min-h-[18px] text-xs font-semibold text-[#D93D75]"></p>
+
+          <div class="mt-3 grid grid-cols-3 gap-2 w-full max-w-[260px]">
+            ${['1','2','3','4','5','6','7','8','9'].map(n => `
+              <button type="button" data-key="${n}" class="key-btn py-2.5 rounded-2xl font-display font-bold text-lg cursor-pointer">${n}</button>
+            `).join('')}
+            <button type="button" data-key="clear" class="key-btn py-2.5 rounded-2xl font-bold text-xs text-[#D93D75] cursor-pointer">Hapus</button>
+            <button type="button" data-key="0" class="key-btn py-2.5 rounded-2xl font-display font-bold text-lg cursor-pointer">0</button>
+            <button type="button" data-key="del" class="key-btn py-2.5 rounded-2xl font-bold text-sm text-[#D93D75] cursor-pointer">⌫</button>
+          </div>
+
+          <button
+            id="backStep1Btn"
+            type="button"
+            class="mt-4 text-xs font-semibold text-[#A36987] hover:text-[#D93D75] underline underline-offset-4 cursor-pointer"
+          >
+            ← Kembali ke awal
+          </button>
+        `;
+        appContent.appendChild(wrapper);
+        renderPinDots();
+
+        wrapper.querySelectorAll('[data-key]').forEach(btn => {
+          btn.addEventListener('click', () => handleKeypadInput(btn.getAttribute('data-key')));
+        });
+
+        document.getElementById('backStep1Btn').addEventListener('click', () => {
+          playPop();
+          goToStep(1);
+        });
+      } else if (currentStep === 3) {
+        wrapper.innerHTML = `
+          ${getMelodySVG('excited')}
+          <span class="mt-3 inline-block text-[11px] font-bold uppercase tracking-wider text-[#D93D75] bg-[#FFE6F0] px-3 py-1 rounded-full border border-[#FFACC7]">
+            Kode Berhasil Dibuka!
+          </span>
+          <h2 class="mt-2.5 font-display text-2xl font-bold text-[#5C3A4E]">
+            Yeay, Masuk! 🎉
+          </h2>
+          <p class="mt-2 text-xs sm:text-sm text-[#7A5268] leading-relaxed max-w-[320px]">
+            selamat datang di tahun 2027. di langkah berikutnya ada sepucuk surat yang ditulis pelan-pelan buat kamu.
+          </p>
+          <div class="mt-6 flex flex-col gap-2.5 w-full max-w-[260px]">
+            <button
+              id="toEnvelopeBtn"
+              type="button"
+              class="w-full py-3.5 px-6 rounded-2xl btn-pink font-display font-bold text-base cursor-pointer"
+            >
+              Lanjut ke Amplop 💌
+            </button>
+          </div>
+        `;
+        appContent.appendChild(wrapper);
+        document.getElementById('toEnvelopeBtn').addEventListener('click', () => {
+          playPop();
+          goToStep(4);
+        });
+      } else if (currentStep === 4) {
+        const formattedLetter = LETTER_TEXT
+          .split('
+
+')
+          .map(p => `<p class="mb-3 last:mb-0 whitespace-pre-line">${p}</p>`)
+          .join('');
+
+        wrapper.innerHTML = `
+          ${!isEnvelopeOpened ? `
+            ${getMelodySVG('love')}
+            <h2 class="mt-2 font-display text-xl sm:text-2xl font-bold text-[#5C3A4E]">
+              Ada Amplop Buat Kamu
+            </h2>
+            <p class="mt-1.5 text-xs sm:text-sm text-[#7A5268] max-w-[310px]">
+              ketuk amplop di bawah ini untuk membaca isinya.
+            </p>
+            <button
+              id="openEnvelopeBtn"
+              type="button"
+              class="mt-5 w-full max-w-[270px] rounded-3xl p-5 btn-pink-soft flex flex-col items-center gap-2 cursor-pointer"
+            >
+              <span class="text-4xl">💌</span>
+              <span class="font-display font-bold text-base text-[#D93D75]">Buka Amplop Surat</span>
+              <span class="text-[11px] text-[#9C6582]">ketuk untuk membuka</span>
+            </button>
+          ` : `
+            <div class="envelope-open w-full text-left">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-display font-bold text-base text-[#D93D75]">Surat Buat Kamu 💌</span>
+                <span class="text-[11px] font-semibold text-[#A36987]">scroll di dalam kotak</span>
+              </div>
+              <div class="letter-scroll max-h-[250px] sm:max-h-[290px] overflow-y-auto rounded-2xl bg-[#FFF8FB] border-2 border-[#FFD6E8] p-4 text-xs sm:text-[13px] text-[#5C3A4E] leading-relaxed shadow-inner">
+                ${formattedLetter}
+              </div>
+              <button
+                id="toFinalBtn"
+                type="button"
+                class="mt-4 w-full py-3 px-5 rounded-2xl btn-pink font-display font-bold text-sm cursor-pointer"
+              >
+                Lanjut ke Penutup ✨
+              </button>
+            </div>
+          `}
+        `;
+        appContent.appendChild(wrapper);
+
+        if (!isEnvelopeOpened) {
+          document.getElementById('openEnvelopeBtn').addEventListener('click', () => {
+            playSuccessChime();
+            launchConfetti(18);
+            isEnvelopeOpened = true;
+            renderCurrentStep();
+          });
+        } else {
+          document.getElementById('toFinalBtn').addEventListener('click', () => {
+            playPop();
+            goToStep(5);
+          });
+        }
+      } else if (currentStep === 5) {
+        wrapper.innerHTML = `
+          ${getMelodySVG('love')}
+          <span class="mt-3 inline-block text-[11px] font-bold uppercase tracking-wider text-[#D93D75] bg-[#FFE6F0] px-3 py-1 rounded-full border border-[#FFACC7]">
+            Semoga Tahun Ini Penuh Hal Baik
+          </span>
+          <h2 class="mt-2.5 font-display text-2xl font-bold text-[#5C3A4E]">
+            Happy New Year 2027! 🌸
+          </h2>
+          <p class="mt-2 text-xs sm:text-sm text-[#7A5268] leading-relaxed max-w-[320px]">
+            semoga hari-hari kamu di tahun 2027 dipenuhi tawa, ketenangan, dan hal-hal manis yang kamu harapkan.
+          </p>
+          <div class="mt-5 flex flex-col gap-2.5 w-full max-w-[260px]">
+            <button
+              id="celebrateAgainBtn"
+              type="button"
+              class="w-full py-3 px-5 rounded-2xl btn-pink font-display font-bold text-sm cursor-pointer"
+            >
+              Tabur Confetti Lagi 🎉
+            </button>
+            <button
+              id="restartBtn"
+              type="button"
+              class="w-full py-2.5 px-5 rounded-2xl btn-pink-soft font-bold text-xs cursor-pointer"
+            >
+              Ulang dari Awal
+            </button>
+          </div>
+        `;
+        appContent.appendChild(wrapper);
+
+        document.getElementById('celebrateAgainBtn').addEventListener('click', () => {
+          playCelebrateSound();
+          launchConfetti(32);
+        });
+
+        document.getElementById('restartBtn').addEventListener('click', () => {
+          playPop();
+          goToStep(1);
+        });
+      }
+    }
+
+    // =========================================================================
+    // TOMBOL SUARA & INISIALISASI
+    // =========================================================================
+    document.getElementById('soundToggleBtn').addEventListener('click', () => {
+      isSoundOn = !isSoundOn;
+      const iconEl = document.getElementById('soundIcon');
+      const labelEl = document.getElementById('soundLabel');
+      const btnEl = document.getElementById('soundToggleBtn');
+
+      if (isSoundOn) {
+        iconEl.textContent = '🔔';
+        labelEl.textContent = 'Suara On';
+        btnEl.title = 'Suara aktif';
+        playPop();
+      } else {
+        iconEl.textContent = '🔕';
+        labelEl.textContent = 'Suara Off';
+        btnEl.title = 'Suara dimatikan';
+      }
+    });
+
+    initFloatingDecor();
+    renderCurrentStep();
+  </script>
+</body>
+</html>
