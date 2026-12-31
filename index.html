@@ -513,16 +513,14 @@
     const TOTAL_STEPS = 5;
     const CORRECT_PASSWORD = '20082026';
 
-    const LETTER_TEXT = `haii sayangku happy new year yaa!!
-aku cuman mau bilang makasii yaa udah hadir didalam hidupku,makasii udahh mau milih akuu diantara banyaknya pilihan,makasii udahh mau bertahan selamaa inii,akuu harap kita bisa berhubungan lebih lama lagi.
-
-maaf yaa kalau selama tahun kemaren akuu banyak bikin salah,kecewa,sedih,dll.maaf juga kalau aku belum jadi seseorang yang baikk dimata kamuu,tapii akuu usahakan di tahun ini dan selanjutnya(kalau kita masih bersama) aku bakalan mencoba menjadi yang lebih baik daripada sebelumnya,sekali lagii maaf yaa.
-
-akuu senengg bangett bisaa ketemu dan berhubungan dengan kamu,akuu selalu berharap kamu akan selalu berada di hidupku selamanya walaupun ada kemungkinan untuk kamu pergi dari hidupku,tapi aku harap itu tidak akan pernah terjadi.dan jika suatu saat hal buruk itu terjadi,aku mau kamu selalu inget kalau aku pernah ada dibagian hidupmu,dan kalau bisa aku juga mau kita tetap berhubungan baik meskipun hubungan kita tidak lagi sama seperti dulu yaa.
-
-aku berharap ditahun ini dan tahun tahun berikutnya kita menjadi orang yang lebih baikk lagii yaa daripada tahun ini,dan juga semoga suatu saat nanti kita bisa bertemu yaa.
-
-sekalii lagii sorry dan makasii yaa untuk semuanya,akuu sayanggg kamuu❤️❤️❤️`;
+    const LETTER_TEXT = [
+      "haii sayangku happy new year yaa!!",
+      "aku cuman mau bilang makasii yaa udah hadir didalam hidupku,makasii udahh mau milih akuu diantara banyaknya pilihan,makasii udahh mau bertahan selamaa inii,akuu harap kita bisa berhubungan lebih lama lagi.",
+      "maaf yaa kalau selama tahun kemaren akuu banyak bikin salah,kecewa,sedih,dll.maaf juga kalau aku belum jadi seseorang yang baikk dimata kamuu,tapii akuu usahakan di tahun ini dan selanjutnya(kalau kita masih bersama) aku bakalan mencoba menjadi yang lebih baik daripada sebelumnya,sekali lagii maaf yaa.",
+      "akuu senengg bangett bisaa ketemu dan berhubungan dengan kamu,akuu selalu berharap kamu akan selalu berada di hidupku selamanya walaupun ada kemungkinan untuk kamu pergi dari hidupku,tapi aku harap itu tidak akan pernah terjadi.dan jika suatu saat hal buruk itu terjadi,aku mau kamu selalu inget kalau aku pernah ada dibagian hidupmu,dan kalau bisa aku juga mau kita tetap berhubungan baik meskipun hubungan kita tidak lagi sama seperti dulu yaa.",
+      "aku berharap ditahun ini dan tahun tahun berikutnya kita menjadi orang yang lebih baikk lagii yaa daripada tahun ini,dan juga semoga suatu saat nanti kita bisa bertemu yaa.",
+      "sekalii lagii sorry dan makasii yaa untuk semuanya,akuu sayanggg kamuu\u2764\uFE0F\u2764\uFE0F\u2764\uFE0F"
+    ].join("\n\n");
 
     let currentStep = 1;
     let enteredPin = '';
@@ -538,12 +536,16 @@ sekalii lagii sorry dan makasii yaa untuk semuanya,akuu sayanggg kamuu❤️❤�
         }
       }
       if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
+        audioCtx.resume().catch(function () {});
       }
       return audioCtx;
     }
 
-    function playTone(freq, duration = 0.12, type = 'sine', volume = 0.08, delay = 0) {
+    function playTone(freq, duration, type, volume, delay) {
+      duration = duration || 0.12;
+      type = type || 'sine';
+      volume = volume || 0.08;
+      delay = delay || 0;
       if (!isSoundOn) return;
       const ctx = getAudioCtx();
       if (!ctx) return;
@@ -567,12 +569,12 @@ sekalii lagii sorry dan makasii yaa untuk semuanya,akuu sayanggg kamuu❤️❤�
     }
 
     function playPop() {
-      playTone(560, 0.08, 'sine', 0.07);
+      playTone(560, 0.08, 'sine', 0.07, 0);
       playTone(760, 0.09, 'sine', 0.05, 0.04);
     }
 
     function playKeySound() {
-      playTone(640 + Math.random() * 120, 0.06, 'triangle', 0.05);
+      playTone(640 + Math.random() * 120, 0.06, 'triangle', 0.05, 0);
     }
 
     function playErrorSound() {
@@ -582,15 +584,20 @@ sekalii lagii sorry dan makasii yaa untuk semuanya,akuu sayanggg kamuu❤️❤�
 
     function playSuccessChime() {
       const notes = [523.25, 659.25, 783.99, 1046.5];
-      notes.forEach((n, i) => playTone(n, 0.25, 'sine', 0.07, i * 0.08));
+      notes.forEach(function (n, i) {
+        playTone(n, 0.25, 'sine', 0.07, i * 0.08);
+      });
     }
 
     function playCelebrateSound() {
       const notes = [523.25, 659.25, 783.99, 987.77, 1046.5, 1318.5];
-      notes.forEach((n, i) => playTone(n, 0.3, 'triangle', 0.06, i * 0.075));
+      notes.forEach(function (n, i) {
+        playTone(n, 0.3, 'triangle', 0.06, i * 0.075);
+      });
     }
 
-    function getMelodySVG(mood = 'happy') {
+    function getMelodySVG(mood) {
+      mood = mood || 'happy';
       let faceExtras = '';
       if (mood === 'shy') {
         faceExtras = `
@@ -630,7 +637,7 @@ sekalii lagii sorry dan makasii yaa untuk semuanya,akuu sayanggg kamuu❤️❤�
         `;
       }
 
-      const animClass = mood === 'excited' || mood === 'love' ? 'char-jump' : 'char-float';
+      const animClass = (mood === 'excited' || mood === 'love') ? 'char-jump' : 'char-float';
 
       return `
         <svg viewBox="0 0 200 190" width="128" height="122" class="${animClass}" role="img" aria-label="Karakter kelinci bertudung pink lucu">
@@ -661,14 +668,4 @@ sekalii lagii sorry dan makasii yaa untuk semuanya,akuu sayanggg kamuu❤️❤�
 
           <path d="M100 175 C100 176 94 171 94 167 C94 164 98 164 100 167 C102 164 106 164 106 167 C106 171 100 176 100 175 Z" fill="#FF689E"/>
 
-          <ellipse cx="100" cy="115" rx="4.2" ry="3" fill="#FFD166" stroke="#5C3A4E" stroke-width="1.5"/>
-
-          ${faceExtras}
-        </svg>
-      `;
-    }
-
-    function initFloatingDecor() {
-      const layer = document.getElementById('floatingLayer');
-      if (!layer) return;
-      const items = [
+          <ellipse cx="100" cy
