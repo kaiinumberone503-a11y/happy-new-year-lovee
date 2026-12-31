@@ -513,14 +513,16 @@
     const TOTAL_STEPS = 5;
     const CORRECT_PASSWORD = '20082026';
 
-    const LETTER_TEXT = [
-      "haii sayangku happy new year yaa!!",
-      "aku cuman mau bilang makasii yaa udah hadir didalam hidupku,makasii udahh mau milih akuu diantara banyaknya pilihan,makasii udahh mau bertahan selamaa inii,akuu harap kita bisa berhubungan lebih lama lagi.",
-      "maaf yaa kalau selama tahun kemaren akuu banyak bikin salah,kecewa,sedih,dll.maaf juga kalau aku belum jadi seseorang yang baikk dimata kamuu,tapii akuu usahakan di tahun ini dan selanjutnya(kalau kita masih bersama) aku bakalan mencoba menjadi yang lebih baik daripada sebelumnya,sekali lagii maaf yaa.",
-      "akuu senengg bangett bisaa ketemu dan berhubungan dengan kamu,akuu selalu berharap kamu akan selalu berada di hidupku selamanya walaupun ada kemungkinan untuk kamu pergi dari hidupku,tapi aku harap itu tidak akan pernah terjadi.dan jika suatu saat hal buruk itu terjadi,aku mau kamu selalu inget kalau aku pernah ada dibagian hidupmu,dan kalau bisa aku juga mau kita tetap berhubungan baik meskipun hubungan kita tidak lagi sama seperti dulu yaa.",
-      "aku berharap ditahun ini dan tahun tahun berikutnya kita menjadi orang yang lebih baikk lagii yaa daripada tahun ini,dan juga semoga suatu saat nanti kita bisa bertemu yaa.",
-      "sekalii lagii sorry dan makasii yaa untuk semuanya,akuu sayanggg kamuu\u2764\uFE0F\u2764\uFE0F\u2764\uFE0F"
-    ].join("\n\n");
+    const LETTER_TEXT = `haii sayangku happy new year yaa!!
+aku cuman mau bilang makasii yaa udah hadir didalam hidupku,makasii udahh mau milih akuu diantara banyaknya pilihan,makasii udahh mau bertahan selamaa inii,akuu harap kita bisa berhubungan lebih lama lagi.
+
+maaf yaa kalau selama tahun kemaren akuu banyak bikin salah,kecewa,sedih,dll.maaf juga kalau aku belum jadi seseorang yang baikk dimata kamuu,tapii akuu usahakan di tahun ini dan selanjutnya(kalau kita masih bersama) aku bakalan mencoba menjadi yang lebih baik daripada sebelumnya,sekali lagii maaf yaa.
+
+akuu senengg bangett bisaa ketemu dan berhubungan dengan kamu,akuu selalu berharap kamu akan selalu berada di hidupku selamanya walaupun ada kemungkinan untuk kamu pergi dari hidupku,tapi aku harap itu tidak akan pernah terjadi.dan jika suatu saat hal buruk itu terjadi,aku mau kamu selalu inget kalau aku pernah ada dibagian hidupmu,dan kalau bisa aku juga mau kita tetap berhubungan baik meskipun hubungan kita tidak lagi sama seperti dulu yaa.
+
+aku berharap ditahun ini dan tahun tahun berikutnya kita menjadi orang yang lebih baikk lagii yaa daripada tahun ini,dan juga semoga suatu saat nanti kita bisa bertemu yaa.
+
+sekalii lagii sorry dan makasii yaa untuk semuanya,akuu sayanggg kamuu❤️❤️❤️`;
 
     let currentStep = 1;
     let enteredPin = '';
@@ -536,16 +538,12 @@
         }
       }
       if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(function () {});
+        audioCtx.resume().catch(() => {});
       }
       return audioCtx;
     }
 
-    function playTone(freq, duration, type, volume, delay) {
-      duration = duration || 0.12;
-      type = type || 'sine';
-      volume = volume || 0.08;
-      delay = delay || 0;
+    function playTone(freq, duration = 0.12, type = 'sine', volume = 0.08, delay = 0) {
       if (!isSoundOn) return;
       const ctx = getAudioCtx();
       if (!ctx) return;
@@ -569,12 +567,12 @@
     }
 
     function playPop() {
-      playTone(560, 0.08, 'sine', 0.07, 0);
+      playTone(560, 0.08, 'sine', 0.07);
       playTone(760, 0.09, 'sine', 0.05, 0.04);
     }
 
     function playKeySound() {
-      playTone(640 + Math.random() * 120, 0.06, 'triangle', 0.05, 0);
+      playTone(640 + Math.random() * 120, 0.06, 'triangle', 0.05);
     }
 
     function playErrorSound() {
@@ -584,20 +582,15 @@
 
     function playSuccessChime() {
       const notes = [523.25, 659.25, 783.99, 1046.5];
-      notes.forEach(function (n, i) {
-        playTone(n, 0.25, 'sine', 0.07, i * 0.08);
-      });
+      notes.forEach((n, i) => playTone(n, 0.25, 'sine', 0.07, i * 0.08));
     }
 
     function playCelebrateSound() {
       const notes = [523.25, 659.25, 783.99, 987.77, 1046.5, 1318.5];
-      notes.forEach(function (n, i) {
-        playTone(n, 0.3, 'triangle', 0.06, i * 0.075);
-      });
+      notes.forEach((n, i) => playTone(n, 0.3, 'triangle', 0.06, i * 0.075));
     }
 
-    function getMelodySVG(mood) {
-      mood = mood || 'happy';
+    function getMelodySVG(mood = 'happy') {
       let faceExtras = '';
       if (mood === 'shy') {
         faceExtras = `
@@ -637,7 +630,7 @@
         `;
       }
 
-      const animClass = (mood === 'excited' || mood === 'love') ? 'char-jump' : 'char-float';
+      const animClass = mood === 'excited' || mood === 'love' ? 'char-jump' : 'char-float';
 
       return `
         <svg viewBox="0 0 200 190" width="128" height="122" class="${animClass}" role="img" aria-label="Karakter kelinci bertudung pink lucu">
@@ -668,4 +661,297 @@
 
           <path d="M100 175 C100 176 94 171 94 167 C94 164 98 164 100 167 C102 164 106 164 106 167 C106 171 100 176 100 175 Z" fill="#FF689E"/>
 
-          <ellipse cx="100" cy
+          <ellipse cx="100" cy="115" rx="4.2" ry="3" fill="#FFD166" stroke="#5C3A4E" stroke-width="1.5"/>
+
+          ${faceExtras}
+        </svg>
+      `;
+    }
+
+    function initFloatingDecor() {
+      const layer = document.getElementById('floatingLayer');
+      if (!layer) return;
+      const items = ['🎀', '💗', '✨', '🌸', '💕'];
+      for (let i = 0; i < 14; i += 1) {
+        const el = document.createElement('span');
+        el.className = 'floating-item';
+        el.textContent = items[i % items.length];
+        el.style.left = `${(Math.random() * 92 + 4).toFixed(1)}%`;
+        el.style.fontSize = `${Math.floor(Math.random() * 12 + 15)}px`;
+        el.style.animationDuration = `${(Math.random() * 7 + 9).toFixed(1)}s`;
+        el.style.animationDelay = `${(Math.random() * 8).toFixed(1)}s`;
+        layer.appendChild(el);
+      }
+    }
+
+    function launchConfetti(count = 24) {
+      const layer = document.getElementById('confettiLayer');
+      if (!layer) return;
+      const symbols = ['💗', '💖', '🎀', '✨', '🌸', '💕'];
+      for (let i = 0; i < count; i += 1) {
+        const el = document.createElement('span');
+        el.className = 'confetti-piece';
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.left = `${(Math.random() * 94 + 3).toFixed(1)}%`;
+        el.style.fontSize = `${Math.floor(Math.random() * 12 + 16)}px`;
+        el.style.setProperty('--drift', `${Math.floor((Math.random() - 0.5) * 120)}px`);
+        el.style.setProperty('--dur', `${(Math.random() * 1.4 + 2.2).toFixed(1)}s`);
+        el.style.animationDelay = `${(Math.random() * 0.4).toFixed(2)}s`;
+        layer.appendChild(el);
+        setTimeout(() => {
+          el.remove();
+        }, 4000);
+      }
+    }
+
+    function updateProgressUI() {
+      const dotsContainer = document.getElementById('stepDotsContainer');
+      const counterText = document.getElementById('stepCounterText');
+      if (counterText) {
+        counterText.textContent = `${currentStep}/${TOTAL_STEPS}`;
+      }
+      if (!dotsContainer) return;
+      dotsContainer.innerHTML = '';
+
+      for (let i = 1; i <= TOTAL_STEPS; i += 1) {
+        const dot = document.createElement('span');
+        dot.className = 'dot';
+        if (i === currentStep) {
+          dot.classList.add('active');
+        } else if (i < currentStep) {
+          dot.classList.add('done');
+        } else {
+          dot.classList.add('upcoming');
+        }
+        dotsContainer.appendChild(dot);
+      }
+    }
+
+    function renderPinSlots() {
+      const container = document.getElementById('pinDotsContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      for (let i = 0; i < CORRECT_PASSWORD.length; i += 1) {
+        const slot = document.createElement('span');
+        const hasChar = i < enteredPin.length;
+        slot.className = `pin-slot ${hasChar ? 'filled' : ''}`;
+        slot.textContent = hasChar ? enteredPin[i] : '•';
+        container.appendChild(slot);
+      }
+    }
+
+    function checkPin() {
+      const errorEl = document.getElementById('pinError');
+      const boxEl = document.getElementById('pinBox');
+
+      if (enteredPin === CORRECT_PASSWORD) {
+        playSuccessChime();
+        launchConfetti(24);
+        goToStep(3);
+      } else {
+        playErrorSound();
+        if (errorEl) {
+          errorEl.textContent = 'kode belum cocok, coba lagi yaa!';
+        }
+        if (boxEl) {
+          boxEl.classList.remove('shake-animation');
+          void boxEl.offsetWidth;
+          boxEl.classList.add('shake-animation');
+        }
+        enteredPin = '';
+        renderPinSlots();
+      }
+    }
+
+    function handleKeypadInput(val) {
+      const errorEl = document.getElementById('pinError');
+      if (errorEl) {
+        errorEl.textContent = '';
+      }
+
+      if (val === 'clear') {
+        playKeySound();
+        enteredPin = '';
+        renderPinSlots();
+        return;
+      }
+
+      if (val === 'del') {
+        playKeySound();
+        enteredPin = enteredPin.slice(0, -1);
+        renderPinSlots();
+        return;
+      }
+
+      if (enteredPin.length < CORRECT_PASSWORD.length) {
+        playKeySound();
+        enteredPin += val;
+        renderPinSlots();
+        if (enteredPin.length === CORRECT_PASSWORD.length) {
+          setTimeout(checkPin, 140);
+        }
+      }
+    }
+
+    function renderCurrentStep() {
+      updateProgressUI();
+      const appContent = document.getElementById('appContent');
+      if (!appContent) return;
+      appContent.innerHTML = '';
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'content-box step-enter';
+
+      if (currentStep === 1) {
+        wrapper.innerHTML = `
+          ${getMelodySVG('happy')}
+          <span class="tag-pill">Kejutan Tahun Baru</span>
+          <h1>Happy New Year</h1>
+          <p class="subtitle">untuk sayangku 💕</p>
+          <p class="desc">aku punya sesuatu buat kamu,aku bikin dengan penuh cinta,deym</p>
+          <button id="startBtn" type="button" class="btn-primary">Mulai Kejutan ✨</button>
+        `;
+        appContent.appendChild(wrapper);
+        document.getElementById('startBtn').addEventListener('click', () => {
+          playPop();
+          goToStep(2);
+        });
+      } else if (currentStep === 2) {
+        enteredPin = '';
+        wrapper.innerHTML = `
+          ${getMelodySVG('shy')}
+          <h2>Masukkan Kode Rahasia</h2>
+          <p class="desc">petunjuk:8 digit angka pertama kita chat di tiktok</p>
+          <div id="pinBox" class="pin-box">
+            <div id="pinDotsContainer" class="pin-dots"></div>
+          </div>
+          <p id="pinError" class="pin-error"></p>
+          <div class="keypad">
+            ${['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(
+              (n) => `<button type="button" data-key="${n}" class="key-btn">${n}</button>`
+            ).join('')}
+            <button type="button" data-key="clear" class="key-btn action">Hapus</button>
+            <button type="button" data-key="0" class="key-btn">0</button>
+            <button type="button" data-key="del" class="key-btn action">⌫</button>
+          </div>
+          <button id="backStep1Btn" type="button" class="btn-link">← Kembali ke awal</button>
+        `;
+        appContent.appendChild(wrapper);
+        renderPinSlots();
+        wrapper.querySelectorAll('[data-key]').forEach((btn) => {
+          btn.addEventListener('click', () => handleKeypadInput(btn.getAttribute('data-key')));
+        });
+        document.getElementById('backStep1Btn').addEventListener('click', () => {
+          playPop();
+          goToStep(1);
+        });
+      } else if (currentStep === 3) {
+        wrapper.innerHTML = `
+          ${getMelodySVG('excited')}
+          <span class="tag-pill">Kode Berhasil Dibuka!</span>
+          <h2>Yeay, Masuk! 🎉</h2>
+          <p class="desc">selamat datang di tahun baru, sayangku. di langkah berikutnya ada sepucuk surat yang ditulis pelan-pelan buat kamu.</p>
+          <button id="toEnvelopeBtn" type="button" class="btn-primary">Lanjut ke Amplop 💌</button>
+        `;
+        appContent.appendChild(wrapper);
+        document.getElementById('toEnvelopeBtn').addEventListener('click', () => {
+          playPop();
+          goToStep(4);
+        });
+      } else if (currentStep === 4) {
+        const formattedLetter = LETTER_TEXT
+          .split('\n\n')
+          .map((p) => `<p>${p}</p>`)
+          .join('');
+
+        wrapper.innerHTML = `
+          ${getMelodySVG('love')}
+          <h2>Ada Amplop Buat sayangku</h2>
+          <p class="desc">ketuk amplop di bawah ini untuk membaca isinya.</p>
+          ${
+            !isEnvelopeOpened
+              ? `
+                <button id="openEnvelopeBtn" type="button" class="envelope-btn">
+                  <span style="font-size: 38px;">💌</span>
+                  <span style="font-size: 14px; font-weight: 800;">Buka Amplop Surat</span>
+                  <span style="font-size: 11px; color: #8A5A75;">ketuk untuk membuka</span>
+                </button>
+              `
+              : `
+                <div class="envelope-open">
+                  <div class="letter-header">
+                    <span>Surat Buat sayangku 💗</span>
+                    <span style="font-size: 11px; color: #8A5A75;">scroll di dalam kotak</span>
+                  </div>
+                  <div class="letter-box">${formattedLetter}</div>
+                  <button id="toFinalBtn" type="button" class="btn-primary">Lanjut ke Penutup ✨</button>
+                </div>
+              `
+          }
+        `;
+        appContent.appendChild(wrapper);
+
+        if (!isEnvelopeOpened) {
+          document.getElementById('openEnvelopeBtn').addEventListener('click', () => {
+            playSuccessChime();
+            launchConfetti(18);
+            isEnvelopeOpened = true;
+            renderCurrentStep();
+          });
+        } else {
+          document.getElementById('toFinalBtn').addEventListener('click', () => {
+            playPop();
+            goToStep(5);
+          });
+        }
+      } else if (currentStep === 5) {
+        wrapper.innerHTML = `
+          ${getMelodySVG('love')}
+          <span class="tag-pill">Semoga Tahun Ini Penuh Hal Baik</span>
+          <h2>happy new year! 🎀</h2>
+          <p class="desc">semoga ditahun ini kita bisa lebih banyak senangnya ketimbang sedihnya yaa,dan semoga kita banyak melalui hal baik ketimbang hal buruk,semoga apa yang kamu impikan tercapai yaa,jangan sering telat makan loh ya,kalau perasaan/hati kamu sedang ada yang mengganjal bilang dengan diriku yaa jangan cuman diem" lagii okaii?, mungkin segini ajaa dehh intinya I Love u always.</p>
+          <button id="celebrateAgainBtn" type="button" class="btn-primary">Tabur Confetti Lagi 🎊</button>
+          <button id="restartBtn" type="button" class="btn-secondary">Ulang dari Awal</button>
+        `;
+        appContent.appendChild(wrapper);
+
+        document.getElementById('celebrateAgainBtn').addEventListener('click', () => {
+          playCelebrateSound();
+          launchConfetti(32);
+        });
+        document.getElementById('restartBtn').addEventListener('click', () => {
+          playPop();
+          isEnvelopeOpened = false;
+          goToStep(1);
+        });
+      }
+    }
+
+    function goToStep(stepNumber) {
+      currentStep = stepNumber;
+      renderCurrentStep();
+    }
+
+    document.getElementById('soundToggleBtn').addEventListener('click', () => {
+      isSoundOn = !isSoundOn;
+      const iconEl = document.getElementById('soundIcon');
+      const labelEl = document.getElementById('soundLabel');
+      const btnEl = document.getElementById('soundToggleBtn');
+
+      if (isSoundOn) {
+        iconEl.textContent = '🔊';
+        labelEl.textContent = 'Suara On';
+        btnEl.title = 'Suara aktif';
+        playPop();
+      } else {
+        iconEl.textContent = '🔇';
+        labelEl.textContent = 'Suara Off';
+        btnEl.title = 'Suara dimatikan';
+      }
+    });
+
+    initFloatingDecor();
+    renderCurrentStep();
+  </script>
+</body>
+</html>
